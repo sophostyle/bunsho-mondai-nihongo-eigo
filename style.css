@@ -404,3 +404,7 @@ button, input { font-family: inherit; }
 .wrong-list { max-height: 320px; }
 .wrong-list li { line-height: 1.5; overflow-wrap: anywhere; }
 .w-correct, .w-yours { display: block; }
+
+/* ===== まちがえた問題の案内（mistakes.js） ===== */
+.mistake-hint { margin-top: 6px; color: var(--color-wrong, #B3423A); font-weight: 600; }
+.mistake-hint:empty { display: none; }
