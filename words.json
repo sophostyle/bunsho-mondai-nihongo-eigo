@@ -1,5 +1,728 @@
 [
   {
+    "unit": "Unit 0・1",
+    "english": "Nice to meet you.",
+    "japanese": "はじめまして。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "Good morning, Mr. Suzuki.",
+    "japanese": "おはようございます、鈴木先生。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I am Edward Trout.",
+    "japanese": "私はエドワード・トラウトです。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I like Japanese sweets.",
+    "japanese": "私は日本の甘い菓子が好きです。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "Call me Ken.",
+    "japanese": "私をケンと呼んでください。",
+    "category": "request"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I'm from Hokkaido.",
+    "japanese": "私は北海道出身です。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I love sushi and soba.",
+    "japanese": "私はすしとそばが大好きです。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I play soccer, too.",
+    "japanese": "私はサッカーもします。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I want to join the kendo club.",
+    "japanese": "私は剣道部に入りたいです。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "Do you like rugby?",
+    "japanese": "あなたはラグビーが好きですか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "Yes, I do. / No, I do not.",
+    "japanese": "はい、好きです。/ いいえ、好きではありません。",
+    "category": "reply",
+    "question": "Do you like rugby?",
+    "similar": [
+      "yes0"
+    ]
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I do not play rugby.",
+    "japanese": "私はラグビーをしません。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I am a tennis fan.",
+    "japanese": "私はテニスファンです。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I often watch TV.",
+    "japanese": "私はよくテレビを見ます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I want to run with Kenta.",
+    "japanese": "私はケンタといっしょに走りたいです。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I love my dog.",
+    "japanese": "私は私のイヌが大好きです。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I like udon, but I don't like soba.",
+    "japanese": "私はうどんは好きですが、そばは好きではありません。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I play the piano.",
+    "japanese": "私はピアノを演奏します。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "Are you an anime fan?",
+    "japanese": "あなたはアニメのファンですか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "Yes, I am. / No, I am not.",
+    "japanese": "はい、そうです。/ いいえ、ちがいます。",
+    "category": "reply",
+    "question": "Are you an anime fan?",
+    "similar": [
+      "yes0",
+      "yes1",
+      "yes2",
+      "yes3",
+      "yes4"
+    ]
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I am not an anime fan.",
+    "japanese": "私はアニメのファンではありません。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I draw comics.",
+    "japanese": "私はマンガをかきます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I'm an anime fan.",
+    "japanese": "私はアニメのファンです。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "So, do you like sushi?",
+    "japanese": "では、あなたはすしが好きですか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I'm in the sado club.",
+    "japanese": "私は茶道部に入っています。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "How about you?",
+    "japanese": "あなたはどうですか。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I take piano lessons.",
+    "japanese": "私はピアノのレッスンを受けています。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 0・1",
+    "english": "I'm on the soccer team.",
+    "japanese": "私はサッカー部に入っています。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "This is Jun. He is in Class 1-1.",
+    "japanese": "こちらは純です。彼は1年1組です。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "He is not in Class 1-2.",
+    "japanese": "彼は1年2組ではありません。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "This is Ms. Chen. She is our new teacher.",
+    "japanese": "こちらはチェン先生です。彼女は私たちの新しい先生です。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "She is not from America.",
+    "japanese": "彼女はアメリカ出身ではありません。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Is he on the soccer team?",
+    "japanese": "彼はサッカー部に入っていますか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Yes, he is. / No, he is not.",
+    "japanese": "はい、入っています。/ いいえ、入っていません。",
+    "category": "reply",
+    "question": "Is he on the soccer team?",
+    "similar": [
+      "yes1"
+    ]
+  },
+  {
+    "unit": "Unit 2",
+    "english": "This is Eddy.",
+    "japanese": "こちらはエディです。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "He is our music teacher.",
+    "japanese": "彼は私たちの音楽の先生です。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "I'm in Class 1-4.",
+    "japanese": "私は1年4組です。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Nice to meet you, too.",
+    "japanese": "こちらこそ、お会いできてうれしいです。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "I'm on the rugby team.",
+    "japanese": "私はラグビー部に入っています。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "I am good at singing.",
+    "japanese": "私は歌うことが得意です。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "I can make gyoza.",
+    "japanese": "私はぎょうざを作ることができます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "I cannot make shumai.",
+    "japanese": "私はシュウマイを作ることができません。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Can you read hiragana?",
+    "japanese": "あなたはひらがなを読むことができますか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Yes, I can. / No, I cannot.",
+    "japanese": "はい、読めます。/ いいえ、読めません。",
+    "category": "reply",
+    "question": "Can you read hiragana?",
+    "similar": [
+      "yes2"
+    ]
+  },
+  {
+    "unit": "Unit 2",
+    "english": "You play tennis very well.",
+    "japanese": "あなたはとてもじょうずにテニスをします。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "That's nice.",
+    "japanese": "それはすてきですね。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Really?",
+    "japanese": "本当ですか。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "I see.",
+    "japanese": "なるほど。[わかりました。]",
+    "category": "reply",
+    "similar": [
+      "ok"
+    ]
+  },
+  {
+    "unit": "Unit 2",
+    "english": "My parents are from Tokyo.",
+    "japanese": "私の両親は東京出身です。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "I can run fast.",
+    "japanese": "私は速く走ることができます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "This is your pen.",
+    "japanese": "これはあなたのペンです。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "That is my pen.",
+    "japanese": "あれは私のペンです。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Is this a bird?",
+    "japanese": "これは鳥ですか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Yes, it is. / No, it is not.",
+    "japanese": "はい、そうです。/ いいえ、ちがいます。",
+    "category": "reply",
+    "question": "Is this a bird?",
+    "similar": [
+      "yes0",
+      "yes1",
+      "yes2",
+      "yes3",
+      "yes4"
+    ]
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Excuse me.",
+    "japanese": "すみません。",
+    "category": "reply",
+    "similar": [
+      "sorry"
+    ],
+    "hint": "E で始まる2語"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Your pen is cute.",
+    "japanese": "あなたのペンはかわいいです。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "My dog is cool.",
+    "japanese": "私のイヌはかっこいいです。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Here you are.",
+    "japanese": "はい、どうぞ。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "Thank you.",
+    "japanese": "ありがとう。",
+    "category": "reply",
+    "also": [
+      "Thanks."
+    ]
+  },
+  {
+    "unit": "Unit 2",
+    "english": "You're welcome.",
+    "japanese": "どういたしまして。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 2",
+    "english": "My pen is from America.",
+    "japanese": "私のペンはアメリカ製です。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "What is that? — It is a kamon, a symbol for a family.",
+    "japanese": "それは何ですか。— これは家紋、ある家族を表す記号です。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "Who is your favorite character? — My favorite character is Kojiro.",
+    "japanese": "あなたのいちばん好きなキャラクターはだれですか。— 私のいちばん好きなキャラクターは小次郎です。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "It's the symbol for \"library\".",
+    "japanese": "それは「図書館」を表す[に相当する]記号です。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "That's interesting.",
+    "japanese": "それはおもしろいですね。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "What's the book about?",
+    "japanese": "その本は何について(のもの)ですか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "Why?",
+    "japanese": "なぜですか。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "She's also brave.",
+    "japanese": "彼女は勇かんでもあります。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "How do you come to school? — I walk to school.",
+    "japanese": "あなたはどのように学校に来ますか。— 私は歩いて学校に来ます。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "When do you come to school? — I come to school on Mondays.",
+    "japanese": "あなたはいつ学校に来ますか。— 私は月曜日に学校に来ます。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "I live around here.",
+    "japanese": "私はこの近くに住んでいます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "I come to school by bike.",
+    "japanese": "私は自転車で学校に来ます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "I play tennis on Tuesdays.",
+    "japanese": "私は(毎週)火曜日にテニスをします。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "What do you do on Sundays?",
+    "japanese": "あなたは(毎週)日曜日に何をしますか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "I usually play soccer.",
+    "japanese": "私はたいていサッカーをします。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "I take Japanese lessons after school.",
+    "japanese": "私は放課後に日本語のレッスンを受けます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "Where is the park?",
+    "japanese": "その公園はどこですか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "It is near the station.",
+    "japanese": "それは駅の近くです。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "Where do you practice on rainy days?",
+    "japanese": "あなたたちは雨の日にどこで練習をしますか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "We practice in the hallway.",
+    "japanese": "私たちはろうかで練習をします。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "I study very hard.",
+    "japanese": "私はとても熱心に勉強します。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "When's your birthday?",
+    "japanese": "あなたの誕生日はいつですか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "The next game is at Midori Park.",
+    "japanese": "次の試合はみどり公園であります。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "Good luck!",
+    "japanese": "幸運を祈ります！",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "It's on March 6th.",
+    "japanese": "それは3月6日にあります。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "We go and see the lake.",
+    "japanese": "私たちはその湖を見に行きます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 3",
+    "english": "A rabbit is by the table.",
+    "japanese": "ウサギがテーブルのそばにいます。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "How many rabbits do you have?",
+    "japanese": "あなたはウサギを何羽飼っていますか。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "I have three rabbits.",
+    "japanese": "私は3羽のウサギを飼っています。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "I really love sports.",
+    "japanese": "私は本当にスポーツが大好きです。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "One of my cats is very small.",
+    "japanese": "私のネコの1匹はとても小さいです。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "I have a lot of books.",
+    "japanese": "私はたくさんの本を持っています。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "I have some Chinese friends.",
+    "japanese": "私は何人かの中国人の友達がいます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "They're my pens.",
+    "japanese": "それらは私のペンです。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "My cat is so cute.",
+    "japanese": "私のネコはとてもかわいいです。",
+    "category": "fact_thing",
+    "hint": "so を使う"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "I want to go to Tokyo someday.",
+    "japanese": "私はいつか東京に行きたいです。",
+    "category": "want_not"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "What time is it? — It is three (o'clock).",
+    "japanese": "何時ですか。— 3時です。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "What sports do you play? — I play soccer and tennis.",
+    "japanese": "あなたは何のスポーツをしますか。— 私はサッカーとテニスをします。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "I usually get up at 7:00 a.m.",
+    "japanese": "私はたいてい午前7時に起きます。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "It's 9:00 p.m. now.",
+    "japanese": "今、午後9時です。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "We have two classes in the afternoon.",
+    "japanese": "私たちは午後に2つの授業があります。",
+    "category": "fact_person"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "That's an animal like a cat.",
+    "japanese": "あれはネコのような動物です。",
+    "category": "fact_thing"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "Sounds great!",
+    "japanese": "よさそうですね！",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "Come to the front.",
+    "japanese": "前に来なさい。",
+    "category": "request"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "Be brave.",
+    "japanese": "勇気を出して。",
+    "category": "request"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "Don't worry.",
+    "japanese": "心配しないで。",
+    "category": "request"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "Call me Nana, please.",
+    "japanese": "どうぞ私をナナと呼んでください。",
+    "category": "request"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "It's my turn.",
+    "japanese": "私の順番です。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "You can do it, Jun.",
+    "japanese": "あなたならできます、純。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "Enjoy yourself.",
+    "japanese": "楽しんでね。",
+    "category": "reply"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "This is a kamon, right?",
+    "japanese": "これは家紋ですよね。",
+    "category": "question"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "Look at this.",
+    "japanese": "これを見て。",
+    "category": "request"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "Stand up.",
+    "japanese": "立ち上がりなさい。",
+    "category": "request"
+  },
+  {
+    "unit": "Unit 4",
+    "english": "Sit down.",
+    "japanese": "すわりなさい。",
+    "category": "request"
+  },
+  {
     "unit": "Unit 5",
     "english": "Fumiya lives in Hawaii.",
     "japanese": "文也はハワイに住んでいます。",
@@ -51,7 +774,11 @@
     "unit": "Unit 5",
     "english": "Yes, he does. / No, he does not.",
     "japanese": "はい、住んでいます。/ いいえ、住んでいません。",
-    "category": "reply"
+    "category": "reply",
+    "question": "Does Fumiya live near a beach?",
+    "similar": [
+      "yes3"
+    ]
   },
   {
     "unit": "Unit 5",
@@ -148,7 +875,9 @@
     "english": "How's everything, Tom? — Fine.",
     "japanese": "調子はどうですか、トム。― けっこうです。",
     "category": "question",
-    "similar": "how"
+    "similar": [
+      "how"
+    ]
   },
   {
     "unit": "Unit 6",
@@ -202,7 +931,10 @@
     "unit": "Unit 6",
     "english": "Thanks.",
     "japanese": "ありがとう。",
-    "category": "reply"
+    "category": "reply",
+    "also": [
+      "Thank you."
+    ]
   },
   {
     "unit": "Unit 6",
@@ -276,7 +1008,9 @@
     "japanese": "もちろん。",
     "category": "reply",
     "hint": "S で始まる1語",
-    "similar": "ok"
+    "similar": [
+      "ok"
+    ]
   },
   {
     "unit": "Unit 6",
@@ -289,7 +1023,9 @@
     "english": "All right.",
     "japanese": "わかった。",
     "category": "reply",
-    "similar": "ok"
+    "similar": [
+      "ok"
+    ]
   },
   {
     "unit": "Unit 6",
@@ -297,7 +1033,9 @@
     "japanese": "いいですよ。[もちろん。]",
     "category": "reply",
     "hint": "N で始まる2語",
-    "similar": "ok"
+    "similar": [
+      "ok"
+    ]
   },
   {
     "unit": "Unit 6",
@@ -352,7 +1090,9 @@
     "english": "What's up?",
     "japanese": "どうしたのですか。",
     "category": "question",
-    "similar": "how"
+    "similar": [
+      "how"
+    ]
   },
   {
     "unit": "Unit 7",
@@ -406,7 +1146,15 @@
     "unit": "Unit 7",
     "english": "Yes, I am. / No, I am not.",
     "japanese": "はい、そうです。/ いいえ、ちがいます。",
-    "category": "reply"
+    "category": "reply",
+    "question": "Are you walking around a lake?",
+    "similar": [
+      "yes0",
+      "yes1",
+      "yes2",
+      "yes3",
+      "yes4"
+    ]
   },
   {
     "unit": "Unit 7",
@@ -478,7 +1226,10 @@
     "unit": "Unit 7",
     "english": "I'm sorry.",
     "japanese": "ごめんなさい。",
-    "category": "reply"
+    "category": "reply",
+    "similar": [
+      "sorry"
+    ]
   },
   {
     "unit": "Unit 7",
@@ -588,7 +1339,9 @@
     "japanese": "もちろんです。",
     "category": "reply",
     "hint": "O で始まる2語",
-    "similar": "ok"
+    "similar": [
+      "ok"
+    ]
   },
   {
     "unit": "Unit 8",
@@ -654,7 +1407,11 @@
     "unit": "Unit 8",
     "english": "Yes, please. / No, thank you.",
     "japanese": "はい、お願いします。/ いいえ、けっこうです。",
-    "category": "reply"
+    "category": "reply",
+    "question": "Would you like some dessert?",
+    "similar": [
+      "yes4"
+    ]
   },
   {
     "unit": "Unit 8",

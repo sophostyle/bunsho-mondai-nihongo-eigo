@@ -413,3 +413,4 @@ button, input { font-family: inherit; }
 .unit-options .count-btn { min-height: 46px; }
 .btn-home { margin-top: 12px; background: transparent; color: var(--color-primary-dark); border: 1.5px solid var(--color-border); }
 .prompt-hint { margin: 10px 0 0; font-size: 14px; color: var(--color-ink-soft); }
+.reply-to { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--color-primary-dark); }

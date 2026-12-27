@@ -23,6 +23,7 @@
     scoreText: document.getElementById("score-text"),
     progressFill: document.getElementById("progress-fill"),
 
+    replyTo: document.getElementById("reply-to"),
     promptDisplay: document.getElementById("prompt-display"),
     promptHint: document.getElementById("prompt-hint"),
     answerForm: document.getElementById("answer-form"),
@@ -132,6 +133,7 @@
       .toLowerCase()
       .replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'")
       .replace(/[~\uFF5E\u301C\u2026]/g, " ")
+      .replace(/(\d):00/g, "$1")                              // 7:00 → 7
       .replace(/[\u2014\u2013\u2015\u2212]/g, " ")        // ダッシュ類
       .replace(/\b([a-z])\./g, "$1")                          // U.K. → uk
       .replace(/[.,!?;:"\u201C\u201D()\[\]\/]/g, " ")
@@ -147,7 +149,7 @@
       .replace(/\bi'm\b/g, "i am")
       .replace(/\bi'd\b/g, "i would")
       .replace(/\b(you|we|they)'re\b/g, "$1 are")
-      .replace(/\b(she|he|it|that|how|what|there|here|who|where)'s\b/g, "$1 is");
+      .replace(/\b(she|he|it|that|how|what|there|here|who|where|when)'s\b/g, "$1 is");
     // 数字と英語をそろえる（twenty one → 21, ten → 10）
     s = s.replace(/\btwenty one\b/g, "21");
     s = s.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b/g, (m) => String(NUM_WORDS[m]));
@@ -171,6 +173,8 @@
     const candidates = [correctEnglish];
     const parts = correctEnglish.split(/\s+\/\s+|\s+[\u2014\u2013]\s+/).map((p) => p.trim()).filter(Boolean);
     if (parts.length > 1) candidates.push(...parts);
+    // 「three (o'clock)」のような ( ) の中は、打っても打たなくても正解
+    candidates.push(...candidates.map((c) => c.replace(/\s*\([^)]*\)/g, "")));
     const variants = candidates.flatMap((c) => [c, ...expandAnswerVariants(c)]);
     return variants.some((variant) => normalizeAnswer(variant) === user);
   }
@@ -242,6 +246,9 @@
     el.progressFill.style.width = `${((current - 1) / total) * 100}%`;
 
     el.promptDisplay.textContent = word.japanese;
+    // question：「Yes, 〜.」などの答えの文は、何を聞かれたのかも出す
+    el.replyTo.textContent = word.question ? `${word.question} に対する答え` : "";
+    el.replyTo.classList.toggle("hidden", !word.question);
     el.promptHint.textContent = word.hint ? `ヒント：${word.hint}` : "";
     el.promptHint.classList.toggle("hidden", !word.hint);
 
@@ -277,7 +284,8 @@
     el.answerInput.disabled = true;
     el.submitBtn.disabled = true;
 
-    const isCorrect = isAnswerCorrect(userAnswerRaw, word.english);
+    // also：日本語が同じ別の文（Thank you. と Thanks.）も正解にする
+    const isCorrect = [word.english, ...(word.also || [])].some((e) => isAnswerCorrect(userAnswerRaw, e));
     Mistakes.record(MEMO, idOf(word), isCorrect);
 
     if (isCorrect) {
@@ -293,6 +301,8 @@
         english: word.english,
         japanese: word.japanese,
         hint: word.hint,
+        question: word.question,
+        also: word.also,
         userAnswer: userAnswerRaw.trim(),
       });
     }
@@ -344,7 +354,7 @@
             <span class="w-yours"></span>
           </div>
         `;
-        li.querySelector(".w-ja").textContent = w.japanese;
+        li.querySelector(".w-ja").textContent = w.question ? `${w.japanese}（${w.question}）` : w.japanese;
         li.querySelector(".w-correct").textContent = `正解: ${w.english}`;
         li.querySelector(".w-yours").textContent = `あなたの解答: ${w.userAnswer || "(未入力)"}`;
         el.wrongList.appendChild(li);
@@ -380,7 +390,7 @@
     if (reviewSource.length === 0) return;
 
     // 復習セッションでは japanese/english をそのまま単語として再利用
-    state.sessionWords = shuffle(reviewSource.map((w) => ({ english: w.english, japanese: w.japanese, hint: w.hint })));
+    state.sessionWords = shuffle(reviewSource.map((w) => ({ english: w.english, japanese: w.japanese, hint: w.hint, question: w.question, also: w.also })));
     state.currentIndex = 0;
     state.correctCount = 0;
     state.wrongWords = [];
