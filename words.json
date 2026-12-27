@@ -1,126 +1,126 @@
 [
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Fumiya lives in Hawaii.",
     "japanese": "文也はハワイに住んでいます。",
     "category": "fact_person"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "She's twenty-one years old.",
     "japanese": "彼女は21歳です。",
     "category": "fact_thing"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "She works as a music teacher.",
     "japanese": "彼女は音楽の先生として働いています。",
     "category": "fact_person"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Riko can draw comics very well.",
     "japanese": "理子はとてもじょうずにマンガをかくことができます。",
     "category": "fact_person"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "I study a lot about animals.",
     "japanese": "私は動物についてたくさん勉強します。",
     "category": "fact_person"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "We sometimes enjoy cooking.",
     "japanese": "私たちはときどき料理をして楽しみます。",
     "category": "fact_person"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "I enjoy his class very much.",
     "japanese": "私は彼の授業をとても楽しみます。",
     "category": "fact_person"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Does Fumiya live near a beach?",
     "japanese": "文也はビーチの近くに住んでいますか。",
     "category": "question"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Yes, he does. / No, he does not.",
     "japanese": "はい、住んでいます。/ いいえ、住んでいません。",
     "category": "reply"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Do you have any questions?",
     "japanese": "あなたには何か質問がありますか。",
     "category": "question"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Japan has many beautiful mountains.",
     "japanese": "日本にはたくさんの美しい山があります。",
     "category": "fact_thing"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "I do not go to the beach every day.",
     "japanese": "私は毎日は浜に行きません。",
     "category": "want_not"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "What do you do on weekends?",
     "japanese": "あなたは(毎)週末に何をしますか。",
     "category": "question"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Maria does not speak Japanese.",
     "japanese": "マリアは日本語を話しません。",
     "category": "want_not"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Cafe Jasmine is very popular.",
     "japanese": "カフェジャスミンはとても人気があります。",
     "category": "fact_thing"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Mr. Ito is the owner of the shop.",
     "japanese": "伊藤さんはその店の所有者です。",
     "category": "fact_thing"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Our teacher knows a lot about animals.",
     "japanese": "私たちの先生は動物についてたくさん知っています。",
     "category": "fact_person"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "I want to eat a fried egg.",
     "japanese": "私は目玉焼きを食べたいです。",
     "category": "want_not"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "The clock is on top of the piano.",
     "japanese": "その置き時計はピアノの上にあります。",
     "category": "fact_thing"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Tell me about Hawaii.",
     "japanese": "私にハワイについて教えてください。",
     "category": "request"
   },
   {
-    "unit": "Unit 6より前",
+    "unit": "Unit 5",
     "english": "Why don't you join us?",
     "japanese": "あなたも参加しませんか。",
     "category": "request"
