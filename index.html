@@ -27,6 +27,11 @@
         <div class="count-options unit-options" id="unit-options" role="group" aria-label="Unit"></div>
       </fieldset>
 
+      <fieldset id="wh-field" class="count-field hidden">
+        <legend>特集</legend>
+        <button type="button" id="wh-btn" class="count-btn wh-btn" aria-pressed="false">疑問詞（What・Who・When など）</button>
+      </fieldset>
+
       <fieldset class="count-field">
         <legend>出題数</legend>
         <div class="count-options" id="count-options" role="radiogroup" aria-label="出題数">
@@ -59,7 +64,7 @@
 
     <div class="card quiz-card">
       <div class="prompt-area">
-        <p class="prompt-label">この日本語を英文にすると？</p>
+        <p class="prompt-label">この日本語を英文にすると？<span id="arranged-tag" class="arranged-tag hidden">アレンジ問題</span></p>
         <p id="reply-to" class="reply-to hidden"></p>
         <p id="prompt-display" class="prompt-display">&nbsp;</p>
         <p id="prompt-hint" class="prompt-hint hidden"></p>
@@ -114,7 +119,7 @@
       <div class="result-actions">
         <button type="button" id="review-btn" class="btn btn-secondary btn-large hidden">間違えた問題だけ復習する</button>
         <button type="button" id="retry-btn" class="btn btn-primary btn-large">もう一度挑戦</button>
-        <button type="button" id="home-btn" class="btn btn-large btn-home">Unitを選びなおす</button>
+        <button type="button" id="home-btn" class="btn btn-large btn-home">はじめの画面にもどる</button>
       </div>
     </div>
   </section>

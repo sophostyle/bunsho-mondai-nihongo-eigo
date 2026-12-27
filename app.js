@@ -14,6 +14,9 @@
 
     dataStatus: document.getElementById("data-status"),
     unitOptions: document.getElementById("unit-options"),
+    whField: document.getElementById("wh-field"),
+    whBtn: document.getElementById("wh-btn"),
+    arrangedTag: document.getElementById("arranged-tag"),
     countOptions: document.getElementById("count-options"),
     startBtn: document.getElementById("start-btn"),
     startHint: document.getElementById("start-hint"),
@@ -49,6 +52,8 @@
   const state = {
     allWords: [],
     selectedUnits: [],      // 選択中のUnit（空 = すべて）
+    whMode: false,          // 特集「疑問詞」を選んでいるか
+    arranged: [],           // 疑問詞のアレンジ問題（gimonshi.json）
     selectedCount: 20,
     sessionWords: [],
     currentIndex: 0,
@@ -92,6 +97,7 @@
         el.dataStatus.textContent = `注意: words.json 内に読み込めない項目が ${data.length - valid.length} 件ありました。`;
       }
 
+      await loadArranged();
       renderUnitOptions();
       el.startBtn.disabled = false;
     } catch (err) {
@@ -100,6 +106,18 @@
         "words.json を読み込めませんでした。ブラウザで直接 index.html を開いている場合、" +
         "ローカルサーバーやホスティング経由（Vercel等）で開き直してください。"
       );
+    }
+  }
+
+  // アレンジ問題が読めなくても、ほかの問題はそのまま使えるようにする
+  async function loadArranged() {
+    try {
+      const res = await fetch("gimonshi.json");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      state.arranged = await res.json();
+      el.whField.classList.remove("hidden");
+    } catch (err) {
+      console.warn("gimonshi.json を読み込めませんでした:", err);
     }
   }
 
@@ -194,7 +212,7 @@
 
   function pickSessionWords(count) {
     // 前にまちがえた問題を、10問中3問まで混ぜる
-    return Mistakes.mix(MEMO, shuffle(wordsInSelectedUnits()), count, idOf);
+    return Mistakes.mix(MEMO, state.whMode ? whPool() : shuffle(wordsInSelectedUnits()), count, idOf);
   }
 
   /* ---------- 画面遷移・レンダリング ---------- */
@@ -210,7 +228,7 @@
     el.unitOptions.innerHTML = "";
     ["", ...units].forEach((unit) => {
       const btn = document.createElement("button");
-      const selected = unit === "" ? state.selectedUnits.length === 0 : state.selectedUnits.includes(unit);
+      const selected = state.whMode ? false : unit === "" ? state.selectedUnits.length === 0 : state.selectedUnits.includes(unit);
       btn.type = "button";
       btn.className = "count-btn" + (selected ? " is-selected" : "");
       btn.dataset.unit = unit;
@@ -219,16 +237,51 @@
       el.unitOptions.appendChild(btn);
     });
     const words = wordsInSelectedUnits();
-    el.startHint.textContent = `選んだ範囲：${words.length} 文`;
+    el.whBtn.classList.toggle("is-selected", state.whMode);
+    el.whBtn.setAttribute("aria-pressed", String(state.whMode));
+    el.startHint.textContent = state.whMode
+      ? `もとの文 ${words.length - state.arranged.length} 文＋アレンジ ${state.arranged.length} 文から、1回に最大 ${WH_MAX} 問出ます`
+      : `選んだ範囲：${words.length} 文`;
     el.mistakeHint.textContent = Mistakes.hint(MEMO, words, idOf);
   }
 
+  /* ---------- 特集「疑問詞」 ---------- */
+  const WH_MAX = 20; // 1回の出題数の上限
+
+  // もとの文のうち、疑問詞で始まる質問の文（What a funny excuse! などの「！」の文は入れない）
+  function whOriginals() {
+    return state.allWords
+      .filter((w) => /^(What|Who|Whose|When|Where|Which|Why|How)\b[^!]*\?/.test(w.english))
+      .map((w) => /\s\u2014\s/.test(w.english)
+        ? { ...w, questionPart: w.english.split(/\s\u2014\s/)[0], hint: "質問の文だけでも正解" }
+        : w);
+  }
+
+  // もとの文とアレンジ問題を交互に並べて、半分ずつくらい出るようにする
+  function whPool() {
+    const a = shuffle(whOriginals());
+    const b = shuffle(state.arranged);
+    const pool = [];
+    while (a.length || b.length) {
+      if (a.length) pool.push(a.pop());
+      if (b.length) pool.push(b.pop());
+    }
+    return pool;
+  }
+
   function wordsInSelectedUnits() {
+    if (state.whMode) return [...whOriginals(), ...state.arranged];
     if (state.selectedUnits.length === 0) return state.allWords;
     return state.allWords.filter((w) => state.selectedUnits.includes(w.unit));
   }
 
   function renderCountOptions() {
+    // 特集のときは 10問・20問だけ
+    const tooMany = (c) => c === "all" || Number(c) > WH_MAX;
+    if (state.whMode && tooMany(state.selectedCount)) state.selectedCount = WH_MAX;
+    el.countOptions.querySelectorAll(".count-btn").forEach((btn) => {
+      btn.classList.toggle("hidden", state.whMode && tooMany(btn.dataset.count));
+    });
     const buttons = el.countOptions.querySelectorAll(".count-btn");
     buttons.forEach((btn) => {
       btn.classList.toggle("is-selected", btn.dataset.count === String(state.selectedCount));
@@ -246,6 +299,7 @@
     el.progressFill.style.width = `${((current - 1) / total) * 100}%`;
 
     el.promptDisplay.textContent = word.japanese;
+    el.arrangedTag.classList.toggle("hidden", !word.arranged);
     // question：「Yes, 〜.」などの答えの文は、何を聞かれたのかも出す
     el.replyTo.textContent = word.question ? `${word.question} に対する答え` : "";
     el.replyTo.classList.toggle("hidden", !word.question);
@@ -285,7 +339,9 @@
     el.submitBtn.disabled = true;
 
     // also：日本語が同じ別の文（Thank you. と Thanks.）も正解にする
-    const isCorrect = [word.english, ...(word.also || [])].some((e) => isAnswerCorrect(userAnswerRaw, e));
+    const isCorrect = [word.english, ...(word.also || [])].some((e) => isAnswerCorrect(userAnswerRaw, e)) &&
+      // 疑問詞の練習では、答えの文だけ（I walk to school. など）は正解にしない
+      (!word.questionPart || normalizeAnswer(userAnswerRaw).startsWith(normalizeAnswer(word.questionPart)));
     Mistakes.record(MEMO, idOf(word), isCorrect);
 
     if (isCorrect) {
@@ -303,6 +359,8 @@
         hint: word.hint,
         question: word.question,
         also: word.also,
+        arranged: word.arranged,
+        questionPart: word.questionPart,
         userAnswer: userAnswerRaw.trim(),
       });
     }
@@ -390,7 +448,7 @@
     if (reviewSource.length === 0) return;
 
     // 復習セッションでは japanese/english をそのまま単語として再利用
-    state.sessionWords = shuffle(reviewSource.map((w) => ({ english: w.english, japanese: w.japanese, hint: w.hint, question: w.question, also: w.also })));
+    state.sessionWords = shuffle(reviewSource.map((w) => ({ english: w.english, japanese: w.japanese, hint: w.hint, question: w.question, also: w.also, arranged: w.arranged, questionPart: w.questionPart })));
     state.currentIndex = 0;
     state.correctCount = 0;
     state.wrongWords = [];
@@ -403,10 +461,20 @@
     const btn = e.target.closest(".count-btn");
     if (!btn) return;
     const unit = btn.dataset.unit;
+    state.whMode = false;
     if (unit === "") state.selectedUnits = [];
     else if (state.selectedUnits.includes(unit)) state.selectedUnits = state.selectedUnits.filter((u) => u !== unit);
     else state.selectedUnits = [...state.selectedUnits, unit];
     renderUnitOptions();
+    renderCountOptions();
+  });
+
+  // もう一度押すと、Unitの選択にもどる
+  el.whBtn.addEventListener("click", () => {
+    state.whMode = !state.whMode;
+    if (state.whMode) state.selectedUnits = [];
+    renderUnitOptions();
+    renderCountOptions();
   });
 
   el.homeBtn.addEventListener("click", () => {

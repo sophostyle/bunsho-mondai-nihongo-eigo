@@ -1,0 +1,22 @@
+[
+  {"english": "What does Fumiya do on weekends?", "japanese": "文也は(毎)週末に何をしますか。", "also": ["What does Fumiya do on the weekend?", "What does Fumiya do every weekend?"], "arranged": true},
+  {"english": "What is Riko doing?", "japanese": "理子は何をしていますか。", "also": ["What's Riko doing?", "What is Riko doing now?"], "arranged": true},
+  {"english": "What does she want to eat?", "japanese": "彼女は何を食べたいですか。", "arranged": true},
+  {"english": "What animals do you like?", "japanese": "あなたは何の動物が好きですか。", "also": ["What animal do you like?"], "arranged": true},
+  {"english": "What time do you get up?", "japanese": "あなたは何時に起きますか。", "arranged": true},
+  {"english": "Who is your music teacher?", "japanese": "あなたの音楽の先生はだれですか。", "arranged": true},
+  {"english": "Who is that performer?", "japanese": "あの演技者はだれですか。", "arranged": true},
+  {"english": "When is the festival?", "japanese": "その祭りはいつですか。", "arranged": true},
+  {"english": "When does the game start?", "japanese": "その試合はいつ始まりますか。", "arranged": true},
+  {"english": "Where is my ticket?", "japanese": "私のチケットはどこにありますか。", "arranged": true},
+  {"english": "Where does Maria live?", "japanese": "マリアはどこに住んでいますか。", "arranged": true},
+  {"english": "Whose pen is that?", "japanese": "あれはだれのペンですか。", "arranged": true},
+  {"english": "Whose books are these?", "japanese": "これらはだれの本ですか。", "arranged": true},
+  {"english": "Which do you like, soccer or tennis?", "japanese": "あなたはサッカーとテニスのどちらが好きですか。", "also": ["Which do you like, tennis or soccer?", "Which do you like better, soccer or tennis?", "Which do you like better, tennis or soccer?"], "arranged": true},
+  {"english": "How does he come to school?", "japanese": "彼はどのように学校に来ますか。", "arranged": true},
+  {"english": "How old is your dog?", "japanese": "あなたのイヌは何歳ですか。", "arranged": true},
+  {"english": "How many pens do you need?", "japanese": "あなたはペンが何本必要ですか。", "arranged": true},
+  {"english": "How many chairs does the room have?", "japanese": "その部屋にはいすが何脚ありますか。", "also": ["How many chairs are there in the room?", "How many chairs are in the room?"], "arranged": true},
+  {"english": "Why do you like sports?", "japanese": "あなたはなぜスポーツが好きですか。", "arranged": true},
+  {"english": "Why don't we go to the concert together?", "japanese": "いっしょにそのコンサートに行きませんか。", "arranged": true}
+]
