@@ -13,6 +13,7 @@
     screenResult: document.getElementById("screen-result"),
 
     dataStatus: document.getElementById("data-status"),
+    unitOptions: document.getElementById("unit-options"),
     countOptions: document.getElementById("count-options"),
     startBtn: document.getElementById("start-btn"),
     startHint: document.getElementById("start-hint"),
@@ -23,6 +24,7 @@
     progressFill: document.getElementById("progress-fill"),
 
     promptDisplay: document.getElementById("prompt-display"),
+    promptHint: document.getElementById("prompt-hint"),
     answerForm: document.getElementById("answer-form"),
     answerInput: document.getElementById("answer-input"),
     submitBtn: document.getElementById("submit-btn"),
@@ -39,11 +41,13 @@
     wrongList: document.getElementById("wrong-list"),
     reviewBtn: document.getElementById("review-btn"),
     retryBtn: document.getElementById("retry-btn"),
+    homeBtn: document.getElementById("home-btn"),
   };
 
   /* ---------- 状態 ---------- */
   const state = {
     allWords: [],
+    selectedUnits: [],      // 選択中のUnit（空 = すべて）
     selectedCount: 20,
     sessionWords: [],
     currentIndex: 0,
@@ -87,8 +91,7 @@
         el.dataStatus.textContent = `注意: words.json 内に読み込めない項目が ${data.length - valid.length} 件ありました。`;
       }
 
-      el.startHint.textContent = `全 ${valid.length} 文を読み込みました。`;
-      el.mistakeHint.textContent = Mistakes.hint(MEMO, valid, idOf);
+      renderUnitOptions();
       el.startBtn.disabled = false;
     } catch (err) {
       console.error(err);
@@ -142,6 +145,7 @@
       .replace(/\bwon't\b/g, "will not")
       .replace(/\b(\w+)n't\b/g, "$1 not")
       .replace(/\bi'm\b/g, "i am")
+      .replace(/\bi'd\b/g, "i would")
       .replace(/\b(you|we|they)'re\b/g, "$1 are")
       .replace(/\b(she|he|it|that|how|what|there|here|who|where)'s\b/g, "$1 is");
     // 数字と英語をそろえる（twenty one → 21, ten → 10）
@@ -186,7 +190,7 @@
 
   function pickSessionWords(count) {
     // 前にまちがえた問題を、10問中3問まで混ぜる
-    return Mistakes.mix(MEMO, shuffle(state.allWords), count, idOf);
+    return Mistakes.mix(MEMO, shuffle(wordsInSelectedUnits()), count, idOf);
   }
 
   /* ---------- 画面遷移・レンダリング ---------- */
@@ -194,6 +198,30 @@
     el.screenStart.classList.toggle("hidden", name !== "start");
     el.screenQuiz.classList.toggle("hidden", name !== "quiz");
     el.screenResult.classList.toggle("hidden", name !== "result");
+  }
+
+  // words.json の unit から選択ボタンを作る（Unitを足すとボタンも自動で増える）
+  function renderUnitOptions() {
+    const units = Array.from(new Set(state.allWords.map((w) => w.unit).filter(Boolean)));
+    el.unitOptions.innerHTML = "";
+    ["", ...units].forEach((unit) => {
+      const btn = document.createElement("button");
+      const selected = unit === "" ? state.selectedUnits.length === 0 : state.selectedUnits.includes(unit);
+      btn.type = "button";
+      btn.className = "count-btn" + (selected ? " is-selected" : "");
+      btn.dataset.unit = unit;
+      btn.setAttribute("aria-pressed", String(selected));
+      btn.textContent = unit || "すべて";
+      el.unitOptions.appendChild(btn);
+    });
+    const words = wordsInSelectedUnits();
+    el.startHint.textContent = `選んだ範囲：${words.length} 文`;
+    el.mistakeHint.textContent = Mistakes.hint(MEMO, words, idOf);
+  }
+
+  function wordsInSelectedUnits() {
+    if (state.selectedUnits.length === 0) return state.allWords;
+    return state.allWords.filter((w) => state.selectedUnits.includes(w.unit));
   }
 
   function renderCountOptions() {
@@ -214,6 +242,8 @@
     el.progressFill.style.width = `${((current - 1) / total) * 100}%`;
 
     el.promptDisplay.textContent = word.japanese;
+    el.promptHint.textContent = word.hint ? `ヒント：${word.hint}` : "";
+    el.promptHint.classList.toggle("hidden", !word.hint);
 
     el.speechNote.classList.toggle("hidden", SPEECH_SUPPORTED);
 
@@ -262,6 +292,7 @@
       state.wrongWords.push({
         english: word.english,
         japanese: word.japanese,
+        hint: word.hint,
         userAnswer: userAnswerRaw.trim(),
       });
     }
@@ -349,7 +380,7 @@
     if (reviewSource.length === 0) return;
 
     // 復習セッションでは japanese/english をそのまま単語として再利用
-    state.sessionWords = shuffle(reviewSource.map((w) => ({ english: w.english, japanese: w.japanese })));
+    state.sessionWords = shuffle(reviewSource.map((w) => ({ english: w.english, japanese: w.japanese, hint: w.hint })));
     state.currentIndex = 0;
     state.correctCount = 0;
     state.wrongWords = [];
@@ -357,6 +388,21 @@
     showScreen("quiz");
     renderQuestion();
   }
+
+  el.unitOptions.addEventListener("click", (e) => {
+    const btn = e.target.closest(".count-btn");
+    if (!btn) return;
+    const unit = btn.dataset.unit;
+    if (unit === "") state.selectedUnits = [];
+    else if (state.selectedUnits.includes(unit)) state.selectedUnits = state.selectedUnits.filter((u) => u !== unit);
+    else state.selectedUnits = [...state.selectedUnits, unit];
+    renderUnitOptions();
+  });
+
+  el.homeBtn.addEventListener("click", () => {
+    renderUnitOptions();
+    showScreen("start");
+  });
 
   el.countOptions.addEventListener("click", (e) => {
     const btn = e.target.closest(".count-btn");
