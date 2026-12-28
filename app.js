@@ -168,6 +168,8 @@
       .replace(/\bi'd\b/g, "i would")
       .replace(/\b(you|we|they)'re\b/g, "$1 are")
       .replace(/\b(she|he|it|that|how|what|there|here|who|where|when)'s\b/g, "$1 is");
+    // a lot of / lots of は many と同じ扱いにする（How many の many は言いかえられないので除く）
+    s = s.replace(/(^|\bhow )?\b(a lot of|lots of)\b/g, (m, how) => (how ? m : "many"));
     // 数字と英語をそろえる（twenty one → 21, ten → 10）
     s = s.replace(/\btwenty one\b/g, "21");
     s = s.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b/g, (m) => String(NUM_WORDS[m]));
