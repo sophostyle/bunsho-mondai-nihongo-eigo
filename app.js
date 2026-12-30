@@ -146,6 +146,16 @@
   const NUM_WORDS = { zero:0, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10,
     eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15, sixteen:16, seventeen:17, eighteen:18, nineteen:19, twenty:20 };
 
+  // sixth → 6th のような対応表（1st〜31st）
+  const ORDINALS = (() => {
+    const base = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+      "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth"];
+    const names = [...base, ...base.slice(0, 9).map((w) => "twenty " + w), "thirtieth", "thirty first"];
+    const suffix = { 1: "st", 2: "nd", 3: "rd", 21: "st", 22: "nd", 23: "rd", 31: "st" };
+    return Object.fromEntries(names.map((w, i) => [w, (i + 1) + (suffix[i + 1] || "th")]));
+  })();
+  const ORDINAL_RE = new RegExp("\\b(" + Object.keys(ORDINALS).sort((x, y) => y.length - x.length).join("|") + ")\\b", "g");
+
   function normalizeAnswer(str) {
     let s = str
       .toLowerCase()
@@ -170,6 +180,10 @@
       .replace(/\b(she|he|it|that|how|what|there|here|who|where|when)'s\b/g, "$1 is");
     // a lot of / lots of は many と同じ扱いにする（How many の many は言いかえられないので除く）
     s = s.replace(/(^|\bhow )?\b(a lot of|lots of)\b/g, (m, how) => (how ? m : "many"));
+    // 順番の数をそろえる（sixth → 6th, twenty first → 21st）
+    s = s.replace(ORDINAL_RE, (m) => ORDINALS[m]);
+    // 日付は March 6th / March 6 / March the 6th のどれでも同じ扱いにする（March six は×のまま）
+    s = s.replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december) (?:the )?(\d+)(?:st|nd|rd|th)?\b/g, "$1 day$2");
     // 数字と英語をそろえる（twenty one → 21, ten → 10）
     s = s.replace(/\btwenty one\b/g, "21");
     s = s.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b/g, (m) => String(NUM_WORDS[m]));
