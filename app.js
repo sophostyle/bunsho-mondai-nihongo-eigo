@@ -72,6 +72,22 @@
     return w.english + "|" + w.japanese;
   }
 
+  /* ---------- 名前のつづり ---------- */
+  // 人の名前は、日本語の横に英語のつづりを出す（判定はゆるめない）。
+  // 英文にそのつづりがあるときだけ出すので、新しい名前が出てきたらここに足せばよい。
+  const NAMES = [
+    ["エドワード・トラウト", "Edward Trout"], ["カフェジャスミン", "Cafe Jasmine"],
+    ["ケンタ", "Kenta"], ["ケン", "Ken"], ["チェン", "Chen"], ["エディ", "Eddy"], ["アナ", "Anna"],
+    ["トム", "Tom"], ["マリア", "Maria"], ["ナナ", "Nana"], ["文也", "Fumiya"], ["理子", "Riko"],
+    ["純", "Jun"], ["鈴木", "Suzuki"], ["伊藤", "Ito"], ["小次郎", "Kojiro"],
+  ];
+
+  // 記録のIDがかわらないよう、w.japanese はそのままにして、画面に出すときだけつづりを足す
+  function japaneseWithNames(w) {
+    return NAMES.reduce((text, [ja, en]) =>
+      new RegExp("\\b" + en + "\\b").test(w.english) ? text.replace(ja, `${ja}（${en}）`) : text, w.japanese);
+  }
+
   /* ---------- データ読み込み ---------- */
   async function loadWords() {
     try {
@@ -314,7 +330,7 @@
     el.scoreText.textContent = `正解 ${state.correctCount}`;
     el.progressFill.style.width = `${((current - 1) / total) * 100}%`;
 
-    el.promptDisplay.textContent = word.japanese;
+    el.promptDisplay.textContent = japaneseWithNames(word);
     el.arrangedTag.classList.toggle("hidden", !word.arranged);
     // question：「Yes, 〜.」などの答えの文は、何を聞かれたのかも出す
     el.replyTo.textContent = word.question ? `${word.question} に対する答え` : "";
@@ -428,7 +444,7 @@
             <span class="w-yours"></span>
           </div>
         `;
-        li.querySelector(".w-ja").textContent = w.question ? `${w.japanese}（${w.question}）` : w.japanese;
+        li.querySelector(".w-ja").textContent = w.question ? `${japaneseWithNames(w)}（${w.question}）` : japaneseWithNames(w);
         li.querySelector(".w-correct").textContent = `正解: ${w.english}`;
         li.querySelector(".w-yours").textContent = `あなたの解答: ${w.userAnswer || "(未入力)"}`;
         el.wrongList.appendChild(li);

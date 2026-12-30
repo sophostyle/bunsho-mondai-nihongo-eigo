@@ -9,7 +9,8 @@
     "unit": "Unit 0・1",
     "english": "Good morning, Mr. Suzuki.",
     "japanese": "おはようございます、鈴木先生。",
-    "category": "reply"
+    "category": "reply",
+    "hint": "鈴木先生は男性"
   },
   {
     "unit": "Unit 0・1",
@@ -820,7 +821,8 @@
     "unit": "Unit 5",
     "english": "Mr. Ito is the owner of the shop.",
     "japanese": "伊藤さんはその店の所有者です。",
-    "category": "fact_thing"
+    "category": "fact_thing",
+    "hint": "伊藤さんは男性"
   },
   {
     "unit": "Unit 5",
