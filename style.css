@@ -419,3 +419,6 @@ button, input { font-family: inherit; }
 .wh-btn { width: 100%; }
 .arranged-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--color-primary-tint); color: var(--color-primary-dark); font-size: 11px; font-weight: 700; }
 .arranged-tag.hidden { display: none; }
+
+/* ===== まちがえた問題だけ（mistakes.js） ===== */
+.mistake-btn { margin: 12px 0 0; }

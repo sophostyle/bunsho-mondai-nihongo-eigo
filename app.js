@@ -20,7 +20,7 @@
     countOptions: document.getElementById("count-options"),
     startBtn: document.getElementById("start-btn"),
     startHint: document.getElementById("start-hint"),
-    mistakeHint: document.getElementById("mistake-hint"),
+    mistakeBtn: document.getElementById("mistake-btn"),
 
     progressText: document.getElementById("progress-text"),
     scoreText: document.getElementById("score-text"),
@@ -243,8 +243,8 @@
   }
 
   function pickSessionWords(count) {
-    // 前にまちがえた問題を、10問中3問まで混ぜる
-    return Mistakes.mix(MEMO, state.whMode ? whPool() : shuffle(wordsInSelectedUnits()), count, idOf);
+    // ふつうは選んだ範囲から、「まちがえた問題だけ」のときは記録にある問題だけから出す
+    return Mistakes.pick(MEMO, state.whMode ? whPool() : shuffle(wordsInSelectedUnits()), count, idOf);
   }
 
   /* ---------- 画面遷移・レンダリング ---------- */
@@ -274,7 +274,7 @@
     el.startHint.textContent = state.whMode
       ? `もとの文 ${words.length - state.arranged.length} 文＋アレンジ ${state.arranged.length} 文から、1回に最大 ${WH_MAX} 問出ます`
       : `選んだ範囲：${words.length} 文`;
-    el.mistakeHint.textContent = Mistakes.hint(MEMO, words, idOf);
+    Mistakes.showButton(MEMO, words, idOf);
   }
 
   /* ---------- 特集「疑問詞」 ---------- */
@@ -455,6 +455,7 @@
       el.wrongList.innerHTML = "";
     }
 
+    Mistakes.showRetry(MEMO, wordsInSelectedUnits(), idOf);
     showScreen("result");
   }
 
@@ -523,6 +524,12 @@
   });
 
   el.startBtn.addEventListener("click", () => {
+    Mistakes.setOnly(false);
+    startQuiz(state.selectedCount);
+  });
+
+  el.mistakeBtn.addEventListener("click", () => {
+    Mistakes.setOnly(true);
     startQuiz(state.selectedCount);
   });
 
